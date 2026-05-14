@@ -1,0 +1,9 @@
+{
+  "name": "techvuln-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension for passive recon: tech fingerprinting, vuln matching, secrets, source maps, JWTs.",
+  "scripts": {
+    "test": "node --test 'tests/*.test.js'"
+  }
+}

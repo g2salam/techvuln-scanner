@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TechVuln Scanner</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="title-row">
+        <h1>TechVuln Scanner</h1>
+        <div class="header-actions">
+          <button id="scope-toggle" class="scope-btn" title="Toggle in-scope tag for this origin">Out of scope</button>
+          <button id="open-settings" class="icon-btn" title="Settings">⚙</button>
+        </div>
+      </div>
+      <div id="target" class="muted"></div>
+      <div id="diff-banner" class="diff-banner hidden"></div>
+    </header>
+
+    <section id="summary" class="hidden">
+      <div class="counts">
+        <span class="pill" id="count-tech">0 tech</span>
+        <span class="pill sev-critical" id="count-critical">0 critical</span>
+        <span class="pill sev-high" id="count-high">0 high</span>
+        <span class="pill sev-medium" id="count-medium">0 medium</span>
+        <span class="pill sev-low" id="count-low">0 low</span>
+        <span class="pill sev-info" id="count-info">0 info</span>
+        <span class="pill" id="header-score">Headers: -</span>
+        <span class="pill" id="count-secrets">0 secrets</span>
+        <span class="pill" id="count-requests">0 reqs</span>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="vulns">Findings</button>
+      <button class="tab" data-tab="secrets">Secrets</button>
+      <button class="tab" data-tab="headers">Headers</button>
+      <button class="tab" data-tab="cookies">Cookies</button>
+      <button class="tab" data-tab="resources">Resources</button>
+      <button class="tab" data-tab="network">Network</button>
+      <button class="tab" data-tab="recon">Recon</button>
+      <button class="tab" data-tab="tech">Tech</button>
+    </nav>
+
+    <section id="tab-vulns" class="tab-panel">
+      <div id="vulns-list" class="list"></div>
+    </section>
+
+    <section id="tab-secrets" class="tab-panel hidden">
+      <div class="scan-status" id="secrets-status"></div>
+      <div id="secrets-list" class="list"></div>
+    </section>
+
+    <section id="tab-headers" class="tab-panel hidden">
+      <div id="headers-list" class="list"></div>
+    </section>
+
+    <section id="tab-cookies" class="tab-panel hidden">
+      <div id="cookies-list" class="list"></div>
+    </section>
+
+    <section id="tab-resources" class="tab-panel hidden">
+      <div id="resources-list" class="list"></div>
+    </section>
+
+    <section id="tab-network" class="tab-panel hidden">
+      <div class="network-toolbar">
+        <input id="network-filter" type="search" placeholder="filter by URL, method, status (e.g. 401, /api/, .json)" />
+        <button id="clear-requests" title="Clear request log">Clear</button>
+      </div>
+      <div id="network-list" class="list dense"></div>
+    </section>
+
+    <section id="tab-recon" class="tab-panel hidden">
+      <h3 class="section-title">Source maps</h3>
+      <div id="sourcemaps-list" class="list"></div>
+      <h3 class="section-title">Endpoints</h3>
+      <div id="endpoints-list" class="list"></div>
+      <h3 class="section-title">JWTs in traffic</h3>
+      <div id="jwts-list" class="list"></div>
+    </section>
+
+    <section id="tab-tech" class="tab-panel hidden">
+      <div id="tech-list" class="list"></div>
+    </section>
+
+    <footer>
+      <span id="settings-summary" class="muted small"></span>
+      <div class="actions">
+        <button id="copy-json" title="Copy report as JSON">JSON</button>
+        <button id="copy-md" title="Copy report as Markdown">MD</button>
+        <button id="rescan">Re-scan</button>
+      </div>
+    </footer>
+
+    <script src="signatures.js"></script>
+    <script src="vulnerabilities.js"></script>
+    <script src="detector.js"></script>
+    <script src="header_audit.js"></script>
+    <script src="cookie_audit.js"></script>
+    <script src="resource_audit.js"></script>
+    <script src="osv.js"></script>
+    <script src="history.js"></script>
+    <script src="secrets_db.js"></script>
+    <script src="secrets.js"></script>
+    <script src="sourcemaps.js"></script>
+    <script src="endpoints.js"></script>
+    <script src="jwt.js"></script>
+    <script src="scope.js"></script>
+    <script src="settings.js"></script>
+    <script src="retire.js"></script>
+    <script src="sourcemap_recon.js"></script>
+    <script src="popup_state.js"></script>
+    <script src="popup_render.js"></script>
+    <script src="popup_scan.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

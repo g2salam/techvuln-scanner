@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TechVuln Scanner — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>TechVuln Scanner</h1>
+      <p class="muted">All processing is local. Settings below control which scanners run, what data leaves the browser, and how much storage the extension keeps.</p>
+
+      <section>
+        <h2>Scanners</h2>
+
+        <label class="opt">
+          <input type="checkbox" data-key="retire_enabled" />
+          <div>
+            <div class="title">Retire.js vulnerability DB</div>
+            <div class="hint">Fetches the upstream Retire.js signature file from JSDelivr (cached for 7 days) and matches every loaded script against it. ~1000s of (library, version, CVE) tuples.</div>
+          </div>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" data-key="osv_enabled" />
+          <div>
+            <div class="title">Live OSV.dev vulnerability lookup</div>
+            <div class="hint warn">Sends detected tech names and versions to api.osv.dev. Off by default — turn on only when the privacy cost is acceptable. Cached locally for 7 days per (tech, version).</div>
+          </div>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" data-key="js_fetch_enabled" />
+          <div>
+            <div class="title">Fetch loaded JS for secrets / endpoints / source maps</div>
+            <div class="hint">Re-fetches the page's script URLs from the extension context to scan their bodies. Required for Secrets, Endpoints, and Source-Map sections. Capped at 60 scripts per page, 2 MB each, 4 concurrent.</div>
+          </div>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" data-key="sourcemap_recon_enabled" />
+          <div>
+            <div class="title">Source-map reconstruction</div>
+            <div class="hint">When a script publishes a <code>//# sourceMappingURL=</code> directive (or has a sibling <code>.map</code>), fetch and decode it. Reconstructed sources are passed back through the secrets scanner.</div>
+          </div>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" data-key="sourcemap_probe_enabled" />
+          <div>
+            <div class="title">Implicit <code>.map</code> probes</div>
+            <div class="hint">For every fetched script, also send a <code>HEAD &lt;script&gt;.map</code> request. Slightly noisier; passive but advertises that the extension is looking. Disable for stealthier recon.</div>
+          </div>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" data-key="network_capture_enabled" />
+          <div>
+            <div class="title">Network request capture</div>
+            <div class="hint">Logs every request the page makes (method, URL, status, MIME, auth headers) into the Network tab. All data stays local. Capped at 500 requests per tab.</div>
+          </div>
+        </label>
+      </section>
+
+      <section>
+        <h2>Stored data</h2>
+        <p class="muted">All keys are kept in <code>chrome.storage.local</code>, never synced.</p>
+        <div class="storage-info" id="storage-info">Loading…</div>
+        <div class="actions">
+          <button id="clear-history">Clear scan history</button>
+          <button id="clear-scope">Clear scope tags</button>
+          <button id="clear-osv-cache">Clear OSV cache</button>
+          <button id="clear-retire-cache">Clear Retire.js cache</button>
+          <button id="reset-settings">Reset settings to defaults</button>
+          <button id="clear-everything" class="danger">Clear ALL extension storage</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>About</h2>
+        <p class="muted">Passive recon only. The extension never modifies requests or sends probes the page itself didn't already advertise.</p>
+        <p class="muted">Vulnerability data: bundled snapshot + <a href="https://osv.dev" target="_blank" rel="noopener">OSV.dev</a> (opt-in) + <a href="https://github.com/RetireJS/retire.js" target="_blank" rel="noopener">Retire.js</a>. Source map detection is informational — no exploitation.</p>
+      </section>
+    </main>
+
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
